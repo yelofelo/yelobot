@@ -203,7 +203,7 @@ class MyAnimeList(commands.Cog):
     async def get_embed(self, mal_content_type: mal_rss.MALContentType, last_time_sent: int, doc, guild: discord.Guild, cap_at_24_hr: bool=True) -> Optional[discord.Embed]:
         updates = defaultdict(list)
         frequencies = defaultdict(int)
-        members = {member.id: member for member in await guild.fetch_members()}
+        members = {member.id: member async for member in guild.fetch_members()}
 
         for discord_user, mal_user in doc['users'].items():
             if int(discord_user) not in members:
